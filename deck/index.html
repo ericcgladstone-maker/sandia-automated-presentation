@@ -16,10 +16,10 @@
    ============================================================================= */
 
 :root{
-  --bg:#071A2B; --deep:#051521;
-  --text:#F6FAFD; --t2:#C6D3DE; --muted:#9FB2C1;
-  --mint:#6FD8BE; --node:#D8F2FF; --edge:#6FA79B;
-  --rule:#ffffff24; --rule-2:#ffffff42;
+  --bg:#FFFFFF; --deep:#F8F8FB;
+  --text:#18152D; --t2:#403D55; --muted:#5C5A6C;
+  --mint:#4B3BB8; --node:#2A2740; --edge:#A6A3BA;
+  --rule:#18152D24; --rule-2:#18152D42;
   --sans:"Geist Variable",system-ui,-apple-system,sans-serif;
   --mono:"Geist Mono Variable",ui-monospace,Menlo,monospace;
   /* the emphasis grammar, used everywhere, nowhere overridden */
@@ -32,7 +32,7 @@
      right-side overlay measures itself against it rather than against the
      stage edge. */
   --safe-x:76px; --safe-top:60px; --safe-bottom:52px;
-  --warm:#D9A863;
+  --warm:#B26A00;
 }
 
 *{box-sizing:border-box}
@@ -73,7 +73,7 @@ body{font-family:var(--sans);color:var(--text);
 .sw__n{fill:var(--bg);stroke:var(--node);stroke-width:2.2;opacity:.72;
   transition:fill .45s var(--ease),stroke .45s var(--ease),opacity .45s var(--ease)}
 .sw__n.is-lit{fill:var(--mint);stroke:var(--mint);opacity:1;
-  filter:drop-shadow(0 0 7px rgba(111,216,190,.5))}
+  filter:drop-shadow(0 0 7px rgba(75,59,184,0.5))}
 .sw__n.is-src{stroke-width:3}
 
 /* =============================================================================
@@ -141,7 +141,7 @@ body{font-family:var(--sans);color:var(--text);
 .ct__v[data-em="1"]{opacity:var(--em-1)}
 .ct__v[data-em="0"]{opacity:var(--em-0)}
 .ct__v[data-em="2"]{color:var(--mint);opacity:1}
-.sy__r--control[data-em="2"] .ct__box{border-color:#ffffff6b}
+.sy__r--control[data-em="2"] .ct__box{border-color:#18152D6b}
 
 .vt{padding-top:44px}
 .vt__row{display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
@@ -335,7 +335,7 @@ body{font-family:var(--sans);color:var(--text);
 
 /* ---- presenter card ------------------------------------------------------ */
 #help{position:fixed;inset:0;display:grid;place-items:center;z-index:9;
-  background:#051521cc;backdrop-filter:none}
+  background:#F8F8FBcc;backdrop-filter:none}
 #help[hidden]{display:none}
 .help__box{border:1px solid var(--rule-2);padding:32px 40px;background:var(--bg);
   font-size:19px;line-height:1.85;color:var(--t2)}
@@ -360,7 +360,7 @@ html.capture *,html.capture *::before,html.capture *::after{
    stronger while a state is animating than after it settles. Deliberately
    below the threshold where it reads as a glow effect.
    ============================================================================= */
-:root{--halo:0 0 7px rgba(111,216,190,.26); --halo-hot:0 0 11px rgba(111,216,190,.42)}
+:root{--halo:0 0 7px rgba(75,59,184,0.26); --halo-hot:0 0 11px rgba(75,59,184,0.42)}
 
 #stage .ds__i[data-em="2"],#stage .oc__i[data-em="2"],#stage .ct__v[data-em="2"],
 #stage .vt__i[data-em="2"] .vt__n,#stage .hd__lens-k,#stage .sy__num{
@@ -368,17 +368,17 @@ html.capture *,html.capture *::before,html.capture *::after{
 .sy.is-hot .ds__i[data-em="2"],.sy.is-hot .oc__i[data-em="2"],
 .sy.is-hot .ct__v[data-em="2"]{text-shadow:var(--halo-hot)}
 
-.sy__r--control[data-em="2"] .ct__box{box-shadow:0 0 12px rgba(111,216,190,.12)}
+.sy__r--control[data-em="2"] .ct__box{box-shadow:0 0 12px rgba(75,59,184,0.12)}
 .sy__r--control[data-em="2"] .ct__name{text-shadow:var(--halo)}
 
 /* structures: the halo rides the stroke, so an active path glows while a
    backgrounded one stays flat */
 .tp[data-em="2"] .tp__e,.tp__e.is-new,.tp.is-cand .tp__e{
-  filter:drop-shadow(0 0 3px rgba(111,216,190,.38))}
+  filter:drop-shadow(0 0 3px rgba(75,59,184,0.38))}
 .sy.is-hot .tp[data-em="2"] .tp__e,.sy.is-hot .tp__e.is-new{
-  filter:drop-shadow(0 0 5px rgba(111,216,190,.5))}
-.tk{filter:drop-shadow(0 0 4px rgba(111,216,190,.45))}
-.tk[data-kind="trace"]{filter:drop-shadow(0 0 9px rgba(111,216,190,.75))}
+  filter:drop-shadow(0 0 5px rgba(75,59,184,0.5))}
+.tk{filter:drop-shadow(0 0 4px rgba(75,59,184,0.45))}
+.tk[data-kind="trace"]{filter:drop-shadow(0 0 9px rgba(75,59,184,0.75))}
 .op__e{filter:none}
 
 /* =============================================================================
@@ -393,10 +393,10 @@ html.capture *,html.capture *::before,html.capture *::after{
   transition:opacity .45s var(--ease),stroke .45s var(--ease)}
 /* inferred: dashed, mint, never solid */
 .pr__e.is-inf{opacity:.85;stroke:var(--mint);stroke-dasharray:7 7;
-  filter:drop-shadow(0 0 3px rgba(111,216,190,.35))}
+  filter:drop-shadow(0 0 3px rgba(75,59,184,0.35))}
 .pr__n.is-inf{opacity:.95;stroke:var(--mint);stroke-dasharray:4 4}
 /* observed: solid, full strength, enclosed */
-.pr__term{fill:var(--mint);filter:drop-shadow(0 0 7px rgba(111,216,190,.45))}
+.pr__term{fill:var(--mint);filter:drop-shadow(0 0 7px rgba(75,59,184,0.45))}
 .pr__lead{stroke:var(--mint);stroke-width:2.4}
 .pr__box{fill:var(--bg);stroke:var(--mint);stroke-width:1.3;opacity:.95}
 .pr__l{stroke:var(--node);stroke-width:3.4;opacity:.6;stroke-linecap:round}
@@ -493,7 +493,7 @@ html.capture *,html.capture *::before,html.capture *::after{
   transition:stroke .5s var(--ease),stroke-width .5s var(--ease)}
 .so__n.is-central{stroke:var(--mint);stroke-width:4}
 .so__e{stroke:var(--mint);stroke-width:2.6;opacity:.9;
-  filter:drop-shadow(0 0 4px rgba(111,216,190,.35));transition:opacity .5s var(--ease)}
+  filter:drop-shadow(0 0 4px rgba(75,59,184,0.35));transition:opacity .5s var(--ease)}
 .so__e.is-dropped{opacity:.12;stroke:var(--muted);stroke-dasharray:3 4;filter:none}
 /* NETWORK STRUCTURE stops being a manipulated factor and becomes an outcome */
 .pg--sys.is-emergent .ds__i[data-design="network"]{color:var(--t2)!important;opacity:1;
@@ -508,12 +508,12 @@ html.capture *,html.capture *::before,html.capture *::after{
 
 /* a receiving node REACTS: brief warm-white emphasis, one expanding ring */
 .sw__n.is-hit{fill:var(--text);stroke:var(--text);opacity:1;
-  filter:drop-shadow(0 0 9px rgba(246,250,253,.55))}
+  filter:drop-shadow(0 0 9px rgba(24,21,45,0.55))}
 .sw__pulse{fill:none;stroke:var(--mint);stroke-width:2;pointer-events:none}
 
 /* MESSAGE TYPE = shape + colour. Claim letter and support ticks keep their own
    meanings; colour never encodes correct/incorrect. */
-.msg,.rcv{filter:drop-shadow(0 0 5px rgba(0,0,0,.45))}
+.msg,.rcv{filter:drop-shadow(0 0 5px rgba(24,21,45,0.158))}
 
 /* MODEL FAMILY = colour. CAPABILITY = an extra ring. Two channels, two
    meanings, neither of them a ranking. */
@@ -546,12 +546,12 @@ circle.fam--a,circle.fam--b,circle.fam--c{stroke-width:2.8}
 .m__f{fill:var(--mint);stroke:none}
 .m-both .m__o{stroke:var(--node)}
 .m-both .m__f{fill:var(--node)}
-.msg{filter:drop-shadow(0 0 6px rgba(111,216,190,.4))}
-.m-both{filter:drop-shadow(0 0 6px rgba(216,242,255,.45))}
+.msg{filter:drop-shadow(0 0 6px rgba(75,59,184,0.4))}
+.m-both{filter:drop-shadow(0 0 6px rgba(42,39,64,0.45))}
 /* the condition currently running is named in the legend */
 .jk__i{opacity:.45;transition:opacity .4s var(--ease)}
 .jk__i.is-now{opacity:1;color:var(--t2)}
-.jk__i.is-now svg{filter:drop-shadow(0 0 6px rgba(111,216,190,.45))}
+.jk__i.is-now svg{filter:drop-shadow(0 0 6px rgba(75,59,184,0.45))}
 </style>
 </head><body>
 <div id="fit"><div id="stage">
@@ -716,11 +716,11 @@ circle.fam--a,circle.fam--b,circle.fam--c{stroke-width:2.8}
     f.id = 'qa-frame';
     f.style.cssText = 'position:absolute;pointer-events:none;z-index:99;' +
       'left:' + SAFE.x + 'px;right:' + SAFE.x + 'px;top:' + SAFE.top + 'px;' +
-      'bottom:' + SAFE.bottom + 'px;outline:1px dashed rgba(217,168,99,.85)';
+      'bottom:' + SAFE.bottom + 'px;outline:1px dashed rgba(178,106,0,0.85)';
     stage.appendChild(f);
     var c = document.createElement('div');
     c.style.cssText = 'position:absolute;left:960px;top:0;bottom:0;width:1px;' +
-      'background:rgba(217,168,99,.5);pointer-events:none;z-index:99';
+      'background:rgba(178,106,0,0.5);pointer-events:none;z-index:99';
     stage.appendChild(c);
   }
 
